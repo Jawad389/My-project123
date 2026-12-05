@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#005638">
+  <meta name="description" content="Urdu RTL responsive fuel relief information website front-end design demo.">
+  <title>خصوصی پیٹرول ریلیف اسکیم — اردو UI ڈیمو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --green: #005b3e;
+      --deep: #00492f;
+      --emerald: #087e55;
+      --mint: #e4fbef;
+      --sky: #b7eefd;
+      --orange: #ffbb83;
+      --ink: #183f35;
+      --muted: #647b78;
+      --line: #e2ebea;
+      --radius: 18px;
+      --shadow: 0 10px 26px rgba(0, 59, 43, .08)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Nastaliq Urdu", Tahoma, Arial, sans-serif;
+      background: #fff;
+      font-size: 14px;
+      line-height: 2.25
+    }
+
+    button,
+    input {
+      font: inherit
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    svg {
+      max-width: 100%
+    }
+
+    .container {
+      width: min(1130px, calc(100% - 40px));
+      margin-inline: auto
+    }
+
+    .section {
+      padding: 75px 0
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--green);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 2
+    }
+
+    .section-subtitle {
+      margin: 0 auto 28px;
+      max-width: 710px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .topline {
+      background: var(--deep);
+      color: #fff;
+      text-align: center;
+      font: 600 11px/2.5 Tahoma, Arial, sans-serif;
+      letter-spacing: .04em;
+      padding: 4px 14px
+    }
+
+    .hero {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      background: linear-gradient(100deg, #fff6df 0%, #d7eeed 30%, #e7f3f9 63%, #f7fbfa 100%)
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 7% 57%, rgba(255, 192, 88, .7) 0 2%, transparent 12%), linear-gradient(155deg, rgba(255, 255, 255, .05) 0 64%, rgba(255, 255, 255, .7) 90%);
+      pointer-events: none
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 58px;
+      background: linear-gradient(0deg, #fff, transparent);
+      pointer-events: none
+    }
+
+    .hero-container {
+      position: relative;
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 1
+    }
+
+    .hero-body {
+      width: min(57%, 610px);
+      position: relative;
+      z-index: 3;
+      margin: 34px 0 46px 0
+    }
+
+    .brand-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 16px
+    }
+
+    .brand-mark {
+      width: 67px;
+      height: 67px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      background: #f5fff9;
+      color: var(--green);
+      box-shadow: 0 6px 16px rgba(0, 80, 40, .13)
+    }
+
+    .brand-mark svg {
+      width: 32px
+    }
+
+    .brand-caption {
+      display: block;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700
+    }
+
+    .brand-caption small {
+      display: block;
+      font-size: 9px;
+      color: #47675f
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: clamp(24px, 3.7vw, 44px);
+      font-weight: 700;
+      line-height: 1.9;
+      text-shadow: 0 2px 12px #ffffffca
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 10px 21px;
+      border-radius: 12px;
+      box-shadow: 0 11px 25px rgba(0, 70, 46, .19);
+      font-size: clamp(13px, 1.4vw, 17px);
+      line-height: 2.1
+    }
+
+    .hero-photo {
+      position: absolute;
+      width: 44%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      z-index: 2;
+      object-fit: cover;
+      object-position: 50% 46%;
+      mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+      opacity: .97
+    }
+
+    .station {
+      position: absolute;
+      inset: 30px 0 0 auto;
+      width: 60%;
+      height: 300px;
+      opacity: .23;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .station-roof {
+      height: 76px;
+      background: #4b9b7f;
+      clip-path: polygon(0 56%, 82% 0, 100% 28%, 100% 82%, 0 100%);
+      border-bottom: 10px solid #327a5c
+    }
+
+    .station-pillars {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 55px;
+      height: 175px
+    }
+
+    .station-pillars i {
+      width: 14px;
+      background: linear-gradient(90deg, #b1c7bd, #fff, #c2d7cf);
+      height: 100%
+    }
+
+    .station-ground {
+      height: 14px;
+      background: #abc9be;
+      transform: skewX(-18deg)
+    }
+
+    .hero-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px
+    }
+
+    .hero-nav a {
+      border: 1px solid #aecdbf;
+      border-radius: 99px;
+      background: #ffffffda;
+      color: var(--deep);
+      padding: 3px 15px;
+      font-size: 11px;
+      transition: .2s
+    }
+
+    .hero-nav a:hover {
+      background: var(--green);
+      color: white
+    }
+
+    .announcement {
+      background: #fbf7de;
+      border-top: 1px solid #eeeac8;
+      border-bottom: 1px solid #eeeac8;
+      padding: 16px 0;
+      text-align: center;
+      color: #356e56;
+      font-size: 12px
+    }
+
+    .announcement .container {
+      max-width: 970px
+    }
+
+    .eligibility {
+      padding-top: 67px;
+      padding-bottom: 73px
+    }
+
+    .eligibility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px
+    }
+
+    .eligibility-card {
+      border: 1px solid #dbe6e6;
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      background: #fff;
+      position: relative;
+      padding: 32px 24px 0;
+      min-height: 300px;
+      overflow: visible;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .eligibility-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 32px rgba(0, 59, 43, .12)
+    }
+
+    .eligibility-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 84px;
+      background: linear-gradient(140deg, #f8fffb, transparent);
+      border-radius: 20px 20px 0 0;
+      z-index: 0
+    }
+
+    .eligibility-card>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .card-index {
+      position: absolute;
+      right: 15px;
+      top: -20px;
+      background: #d9faeb;
+      color: var(--green);
+      border-radius: 9px;
+      width: 36px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      font: 700 20px/1 Arial, sans-serif;
+      box-shadow: 0 4px 10px #e6f5ed
+    }
+
+    .eligibility-card.orange .card-index {
+      background: #fff0d7;
+      color: #c78322
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: #f1fff8;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 12px #e8efed;
+      color: var(--green)
+    }
+
+    .card-icon svg {
+      width: 32px;
+      height: 32px
+    }
+
+    .eligibility-card h3 {
+      font-size: 16px;
+      margin: 8px 0 3px;
+      color: var(--ink)
+    }
+
+    .card-note {
+      background: #ecfff6;
+      border: 1px dashed #b5ead0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: #387a66;
+      min-height: 68px;
+      font-size: 11px
+    }
+
+    .orange .card-note {
+      background: #fff9ee;
+      border-color: #ffe3b7;
+      color: #ab7b3f
+    }
+
+    .vehicle-art {
+      margin: 16px auto 0;
+      display: block;
+      width: 100%;
+      max-width: 275px;
+      height: 112px;
+      filter: drop-shadow(0 6px 6px #b9cfc722)
+    }
+
+    .benefits {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(110deg, #baf1ff, #7dd7fc 52%, #4ac4fc);
+      padding: 60px 0
+    }
+
+    .benefits:before,
+    .benefits:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid #ffffff65;
+      width: 550px;
+      height: 550px;
+      transform: rotate(30deg);
+      pointer-events: none
+    }
+
+    .benefits:before {
+      right: -300px;
+      bottom: -350px;
+      box-shadow: 0 0 0 18px #ffffff13, 0 0 0 38px #ffffff10, 0 0 0 65px #ffffff0b
+    }
+
+    .benefits:after {
+      left: -400px;
+      top: -400px;
+      box-shadow: 0 0 0 18px #ffffff24, 0 0 0 58px #ffffff12
+    }
+
+    .benefits .section-title {
+      color: #14699e
+    }
+
+    .benefit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--green);
+      border-radius: 13px;
+      padding: 20px 26px;
+      color: white;
+      box-shadow: 0 12px 25px #00583e28;
+      margin: 21px auto 18px
+    }
+
+    .benefit-banner strong {
+      font-size: 17px;
+      color: #fff0cc
+    }
+
+    .benefit-banner p {
+      margin: 0;
+      flex: 1;
+      font-size: 12px;
+      color: #e6fff1
+    }
+
+    .benefit-number {
+      flex: 0 0 auto;
+      width: 165px;
+      background: #ffffff16;
+      border: 1px solid #ffffff20;
+      border-radius: 9px;
+      padding: 12px;
+      text-align: center;
+      line-height: 1.6
+    }
+
+    .benefit-number span {
+      font: 700 36px/1.4 Arial, sans-serif;
+      color: #ffe9a2;
+      display: block
+    }
+
+    .benefit-number small {
+      font-size: 11px
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 21px
+    }
+
+    .benefit-box {
+      position: relative;
+      overflow: hidden;
+      min-height: 245px;
+      border-radius: 17px;
+      padding: 18px 20px 0;
+      text-align: center;
+      background: linear-gradient(135deg, #d5ffe9, #c5f8df);
+      box-shadow: 0 7px 20px #38709d12
+    }
+
+    .benefit-box.yellow {
+      background: linear-gradient(135deg, #fff9d7, #ffed9e)
+    }
+
+    .benefit-box h3 {
+      font-size: 17px;
+      margin: 0 0 7px
+    }
+
+    .benefit-box .pill {
+      display: inline-block;
+      border-radius: 99px;
+      padding: 2px 17px;
+      background: #a9f0cd;
+      color: #186c4d;
+      font-weight: 700;
+      font-size: 11px
+    }
+
+    .benefit-box.yellow .pill {
+      background: #ffe2aa;
+      color: #8c602b
+    }
+
+    .benefit-box .vehicle-art {
+      max-width: 290px;
+      height: 128px;
+      margin-top: 6px
+    }
+
+    .steps {
+      position: relative;
+      background: linear-gradient(175deg, #effff8, #e7faf0 45%, #c6ecdf);
+      overflow: hidden;
+      padding-bottom: 76px
+    }
+
+    .steps:before,
+    .steps:after {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      background: #fff8;
+      border-radius: 50%;
+      top: -210px;
+      pointer-events: none
+    }
+
+    .steps:before {
+      left: -180px
+    }
+
+    .steps:after {
+      right: -120px
+    }
+
+    .steps .container {
+      position: relative;
+      z-index: 1
+    }
+
+    .steps-stack {
+      max-width: 870px;
+      margin: 24px auto 0;
+      display: grid;
+      gap: 30px
+    }
+
+    .step-card {
+      position: relative;
+      background: white;
+      border: 1px solid #dce8e3;
+      border-radius: 16px;
+      padding: 35px 34px 30px;
+      box-shadow: 0 12px 25px #3c96751c
+    }
+
+    .step-num {
+      position: absolute;
+      right: -17px;
+      top: -19px;
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      font: 700 24px Arial, sans-serif;
+      box-shadow: 0 5px 12px #0a6a4640
+    }
+
+    .step-label {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 196px;
+      padding: 2px 26px;
+      background: #ffc08c;
+      color: #805331;
+      border-radius: 99px;
+      text-align: center;
+      font-size: 11px;
+      border: 1px solid #f6a86d
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      color: #125b45;
+      margin: 0 0 10px
+    }
+
+    .step-card p {
+      font-size: 12px;
+      color: #536c65;
+      margin: 6px 0 12px
+    }
+
+    .step-two-columns {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 22px;
+      align-items: start
+    }
+
+    .mini-checks {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .mini-checks li {
+      position: relative;
+      padding-right: 22px;
+      margin: 4px 0;
+      font-size: 12px
+    }
+
+    .mini-checks li:before {
+      content: "●";
+      position: absolute;
+      right: 0;
+      color: #eb9e53;
+      font-size: 10px
+    }
+
+    .sample-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 5px;
+      font: 12px/1.7 Tahoma, Arial, sans-serif;
+      direction: rtl
+    }
+
+    .sample-table th {
+      background: #ffbc89;
+      padding: 8px;
+      border-radius: 5px;
+      text-align: right;
+      color: #704b31
+    }
+
+    .sample-table td {
+      background: #fff7ee;
+      padding: 7px 9px;
+      border-bottom: 1px solid #f5decb
+    }
+
+    .sample-table td:first-child {
+      color: #1e8f58;
+      width: 30px;
+      font-weight: 700
+    }
+
+    .code-strip {
+      background: #ffc38d;
+      color: #624327;
+      border: 1px solid #f8a34b;
+      border-radius: 10px;
+      padding: 11px 16px;
+      text-align: center;
+      font: 700 14px/2 Tahoma, Arial, sans-serif;
+      direction: ltr;
+      letter-spacing: .1em;
+      overflow-wrap: anywhere
+    }
+
+    .demo-button {
+      display: block;
+      width: 100%;
+      background: #00623e;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 13px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .demo-button:hover {
+      background: #028f5d
+    }
+
+    .step-small {
+      margin-top: 10px !important;
+      font-size: 11px !important;
+      text-align: center
+    }
+
+    .demo-tag {
+      display: inline-block;
+      background: #f9eecf;
+      color: #825d20;
+      border-radius: 6px;
+      padding: 0 10px;
+      font: 700 11px/2.7 Tahoma, Arial, sans-serif
+    }
+
+    .message-preview {
+      text-align: center;
+      background: #ffcb9c;
+      border: 1px solid #f5ab5a;
+      padding: 17px;
+      border-radius: 10px;
+      font-size: 18px;
+      color: #76502b;
+      margin: 16px 0
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 1fr 215px;
+      align-items: center;
+      gap: 24px
+    }
+
+    .mock-phone {
+      margin: auto;
+      border: 8px solid #222e4b;
+      border-radius: 26px;
+      box-shadow: 0 7px 0 #141d30, 0 15px 20px #101a3040;
+      width: 180px;
+      background: #fff;
+      min-height: 245px;
+      overflow: hidden;
+      text-align: right;
+      font: 12px/1.6 Tahoma, Arial, sans-serif
+    }
+
+    .mock-phone .phone-top {
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+      padding: 13px 4px;
+      font-weight: 700
+    }
+
+    .mock-phone .status {
+      display: block;
+      margin: 10px auto;
+      background: #007c51;
+      color: #fff;
+      border-radius: 99px;
+      text-align: center;
+      width: 75px;
+      padding: 3px
+    }
+
+    .mock-phone dl {
+      padding: 4px 14px
+    }
+
+    .mock-phone dl div {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      border-bottom: 1px solid #edf0f3;
+      padding-bottom: 5px
+    }
+
+    .mock-phone dt {
+      color: #648178
+    }
+
+    .mock-phone dd {
+      margin: 0;
+      color: #d78540;
+      font-weight: 700
+    }
+
+    .green-message {
+      background: #ecfff4;
+      color: #287a58;
+      border: 1px solid #b6eacf;
+      padding: 10px 12px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-size: 12px
+    }
+
+    .feature-section {
+      background: linear-gradient(110deg, #fff3e8, #fff9f3);
+      padding: 68px 0
+    }
+
+    .feature-section .section-title {
+      color: #b86d31
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      margin: 29px 0 21px
+    }
+
+    .feature {
+      background: #ffbe8c;
+      border-radius: 11px;
+      padding: 20px 15px;
+      min-height: 172px;
+      box-shadow: 0 5px 12px #ad724b0e
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      background: white;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font: 700 19px/1 Arial, sans-serif;
+      color: #00895c
+    }
+
+    .feature h3 {
+      color: #006e47;
+      font-size: 14px;
+      margin: 7px 0 2px
+    }
+
+    .feature p {
+      font-size: 11px;
+      line-height: 2;
+      margin: 0;
+      color: #554438
+    }
+
+    .feature-banner {
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      padding: 22px 24px;
+      text-align: center;
+      font-size: 12px
+    }
+
+    .feature-banner strong {
+      font-size: 17px;
+      color: #ffdf91
+    }
+
+    .faq-section {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(142deg, #e0f8ef, #f4fffb 36%, #bfece0);
+      padding: 78px 0 100px
+    }
+
+    .faq-section:after {
+      content: "";
+      position: absolute;
+      bottom: -105px;
+      left: -5%;
+      right: -5%;
+      height: 150px;
+      background: #2fbe6c;
+      transform: rotate(-4deg);
+      box-shadow: 0 -15px 0 #79dca1
+    }
+
+    .faq-section .container {
+      position: relative;
+      z-index: 1
+    }
+
+    .faq-wrap {
+      max-width: 870px;
+      margin: auto
+    }
+
+    .faq-search {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 25px auto 15px;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid #b9dfd1;
+      box-shadow: var(--shadow)
+    }
+
+    .faq-search span {
+      font: 700 21px/1 Arial, sans-serif;
+      color: #23865c
+    }
+
+    .faq-search input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      min-height: 42px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px
+    }
+
+    .faq-search input::placeholder {
+      color: #92a7a0
+    }
+
+    .faq-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      color: #5f8275;
+      font-size: 11px
+    }
+
+    .text-btn {
+      background: transparent;
+      border: 0;
+      color: #06613f;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px
+    }
+
+    .faq-item {
+      border: 1px solid #e3eeea;
+      border-radius: 9px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 2px 7px #185f4110
+    }
+
+    .faq-item[open] {
+      border-color: #35c891;
+      box-shadow: 0 5px 18px #14a56d13
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 17px;
+      font-size: 12px;
+      color: #174e3c;
+      font-weight: 700
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq-question:before {
+      content: "▪";
+      color: #1fae77;
+      margin-left: 10px
+    }
+
+    .faq-toggle {
+      font: 700 21px/1 Arial, sans-serif;
+      color: #5b7e73;
+      flex: 0 0 28px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #eff6f3
+    }
+
+    .faq-item[open] .faq-toggle {
+      background: #def6eb;
+      color: #007d53;
+      transform: rotate(45deg)
+    }
+
+    .faq-answer {
+      border-top: 1px solid #edf6f1;
+      color: #566c63;
+      padding: 10px 23px 18px;
+      font-size: 12px
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      background: white;
+      border-radius: 10px;
+      padding: 18px
+    }
+
+    .help {
+      background: linear-gradient(125deg, #e2f1ff, #cbdffc);
+      padding: 72px 0 58px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .help:before {
+      content: "★";
+      font: 160px/1 Arial, sans-serif;
+      position: absolute;
+      left: 2%;
+      top: 10px;
+      color: #ffffff70;
+      transform: rotate(22deg)
+    }
+
+    .help .section-title {
+      color: #327cc7
+    }
+
+    .contact-panel {
+      background: linear-gradient(100deg, #00744a, #00492f);
+      color: #fff;
+      border-radius: 19px;
+      box-shadow: 0 14px 30px #0b5e4750;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 26px;
+      margin-top: 27px
+    }
+
+    .contact-panel h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #e9fff5
+    }
+
+    .contact-panel p {
+      margin: 4px 0 12px;
+      font-size: 12px;
+      color: #d0f5df
+    }
+
+    .numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .number-card {
+      background: #ffffff18;
+      border: 1px solid #ffffff24;
+      padding: 17px;
+      border-radius: 10px;
+      text-align: center
+    }
+
+    .number-card span {
+      font: 700 39px/1.3 Arial, sans-serif;
+      color: #ffdc96;
+      display: block;
+      direction: ltr
+    }
+
+    .number-card small {
+      font-size: 10px;
+      color: #d1f5e4
+    }
+
+    .help-links {
+      display: grid;
+      gap: 10px;
+      align-content: start
+    }
+
+    .help-links .note {
+      background: #ffffff16;
+      border: 1px solid #ffffff18;
+      border-radius: 11px;
+      padding: 15px;
+      font-size: 12px
+    }
+
+    .footer {
+      background: var(--deep);
+      color: #f4fff9;
+      text-align: center;
+      padding: 19px 15px 25px;
+      font: 12px/2 Tahoma, Arial, sans-serif
+    }
+
+    .footer strong {
+      color: #fce2b6
+    }
+
+    .backtop {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      border: 0;
+      border-radius: 99px;
+      width: 45px;
+      height: 45px;
+      background: var(--green);
+      color: white;
+      font: 700 22px Arial, sans-serif;
+      box-shadow: 0 6px 18px #05563e55;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 30
+    }
+
+    .backtop.visible {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 50;
+      max-width: min(420px, calc(100% - 42px));
+      background: #133d30;
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 12px;
+      box-shadow: 0 10px 30px #143c3380;
+      transform: translateY(130px);
+      transition: transform .2s
+    }
+
+    .toast.show {
+      transform: translateY(0)
+    }
+
+    @media(max-width:900px) {
+      .hero {
+        min-height: 330px
+      }
+
+      .hero-container {
+        min-height: 330px
+      }
+
+      .hero-body {
+        width: 62%
+      }
+
+      .hero-photo {
+        width: 48%
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .station {
+        width: 78%
+      }
+
+      .eligibility-card {
+        padding-inline: 16px
+      }
+
+      .contact-panel {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:650px) {
+      body {
+        font-size: 12px
+      }
+
+      .container {
+        width: calc(100% - 28px)
+      }
+
+      .section {
+        padding: 46px 0
+      }
+
+      .section-title {
+        font-size: 22px
+      }
+
+      .section-subtitle {
+        font-size: 11px
+      }
+
+      .topline {
+        font-size: 9px
+      }
+
+      .hero {
+        min-height: 250px
+      }
+
+      .hero-container {
+        min-height: 250px
+      }
+
+      .hero-body {
+        width: 65%;
+        margin: 20px 0 24px
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px
+      }
+
+      .brand-mark svg {
+        width: 21px
+      }
+
+      .brand-caption {
+        font-size: 8px
+      }
+
+      .brand-caption small {
+        display: none
+      }
+
+      .brand-sign {
+        gap: 6px;
+        margin-bottom: 2px
+      }
+
+      .hero h1 {
+        font-size: 20px;
+        line-height: 1.8;
+        margin-bottom: 8px
+      }
+
+      .hero-highlight {
+        font-size: 10px;
+        padding: 7px 11px;
+        border-radius: 7px
+      }
+
+      .hero-photo {
+        width: 49%;
+        height: 100%;
+        object-position: 49% 50%
+      }
+
+      .station {
+        height: 180px;
+        width: 85%;
+        top: 15px;
+        opacity: .13
+      }
+
+      .station-roof {
+        height: 40px
+      }
+
+      .station-pillars {
+        height: 100px
+      }
+
+      .hero-nav {
+        gap: 5px;
+        margin-top: 10px
+      }
+
+      .hero-nav a {
+        font-size: 8px;
+        padding: 1px 9px
+      }
+
+      .announcement {
+        font-size: 10px;
+        padding: 10px 0
+      }
+
+      .eligibility-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 22px
+      }
+
+      .eligibility-card {
+        padding: 20px 7px 0;
+        min-height: 186px;
+        border-radius: 10px
+      }
+
+      .card-index {
+        right: 8px;
+        top: -13px;
+        width: 23px;
+        height: 25px;
+        font-size: 13px;
+        border-radius: 5px
+      }
+
+      .card-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px
+      }
+
+      .card-icon svg {
+        width: 20px;
+        height: 20px
+      }
+
+      .eligibility-card h3 {
+        font-size: 10px;
+        margin: 4px 0
+      }
+
+      .card-note {
+        font-size: 7px;
+        line-height: 1.8;
+        min-height: 57px;
+        padding: 5px;
+        border-radius: 6px
+      }
+
+      .vehicle-art {
+        height: 75px;
+        margin-top: 7px
+      }
+
+      .benefits {
+        padding: 45px 0
+      }
+
+      .benefit-banner {
+        padding: 11px;
+        border-radius: 9px;
+        gap: 8px;
+        margin: 14px 0 10px
+      }
+
+      .benefit-banner strong {
+        font-size: 10px
+      }
+
+      .benefit-banner p {
+        font-size: 8px
+      }
+
+      .benefit-number {
+        width: 88px;
+        padding: 6px;
+        line-height: 1.6
+      }
+
+      .benefit-number span {
+        font-size: 23px
+      }
+
+      .benefit-number small {
+        font-size: 8px
+      }
+
+      .benefit-grid {
+        gap: 9px
+      }
+
+      .benefit-box {
+        padding: 12px 6px 0;
+        min-height: 150px;
+        border-radius: 10px
+      }
+
+      .benefit-box h3 {
+        font-size: 11px;
+        margin-bottom: 4px
+      }
+
+      .benefit-box .pill {
+        font-size: 8px;
+        padding: 0 8px
+      }
+
+      .benefit-box .vehicle-art {
+        height: 92px;
+        margin-top: 1px
+      }
+
+      .steps-stack {
+        gap: 26px
+      }
+
+      .step-card {
+        padding: 27px 15px 19px;
+        border-radius: 11px;
+        margin-inline: 7px
+      }
+
+      .step-num {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+        right: -10px;
+        top: -15px
+      }
+
+      .step-label {
+        min-width: 135px;
+        font-size: 8px;
+        top: -12px;
+        padding: 0 15px
+      }
+
+      .step-card h3 {
+        font-size: 12px
+      }
+
+      .step-card p,
+      .mini-checks li {
+        font-size: 9px
+      }
+
+      .step-two-columns {
+        grid-template-columns: 1fr 120px;
+        gap: 9px
+      }
+
+      .sample-table {
+        font-size: 8px;
+        border-spacing: 0 3px
+      }
+
+      .sample-table th,
+      .sample-table td {
+        padding: 4px
+      }
+
+      .code-strip {
+        font-size: 8px;
+        padding: 7px
+      }
+
+      .demo-button {
+        font-size: 12px;
+        padding: 9px
+      }
+
+      .step-small {
+        font-size: 8px !important
+      }
+
+      .message-preview {
+        font-size: 12px;
+        padding: 11px
+      }
+
+      .phone-row {
+        grid-template-columns: 1fr 112px;
+        gap: 7px
+      }
+
+      .mock-phone {
+        width: 110px;
+        min-height: 167px;
+        border-width: 5px;
+        border-radius: 15px;
+        font-size: 8px
+      }
+
+      .mock-phone .phone-top {
+        padding: 6px
+      }
+
+      .mock-phone .status {
+        width: 55px;
+        margin: 5px auto
+      }
+
+      .mock-phone dl {
+        padding: 3px 5px
+      }
+
+      .mock-phone dl div {
+        margin: 4px 0
+      }
+
+      .green-message {
+        font-size: 8px;
+        padding: 5px
+      }
+
+      .feature-section {
+        padding: 48px 0
+      }
+
+      .feature-grid {
+        gap: 8px;
+        margin-top: 19px
+      }
+
+      .feature {
+        min-height: 130px;
+        padding: 11px 9px
+      }
+
+      .feature-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 14px
+      }
+
+      .feature h3 {
+        font-size: 10px
+      }
+
+      .feature p {
+        font-size: 8px
+      }
+
+      .feature-banner {
+        padding: 13px 10px;
+        font-size: 10px
+      }
+
+      .feature-banner strong {
+        font-size: 12px
+      }
+
+      .faq-section {
+        padding: 50px 0 72px
+      }
+
+      .faq-search input,
+      .faq-item summary {
+        font-size: 10px
+      }
+
+      .faq-answer {
+        font-size: 10px;
+        padding: 8px 14px 13px
+      }
+
+      .faq-item summary {
+        padding: 9px 10px
+      }
+
+      .faq-toggle {
+        font-size: 16px;
+        flex-basis: 22px;
+        width: 22px;
+        height: 22px
+      }
+
+      .faq-tools {
+        font-size: 9px
+      }
+
+      .help {
+        padding: 50px 0 36px
+      }
+
+      .contact-panel {
+        padding: 18px;
+        gap: 10px
+      }
+
+      .contact-panel h3 {
+        font-size: 13px
+      }
+
+      .contact-panel p,
+      .help-links .note {
+        font-size: 10px
+      }
+
+      .number-card {
+        padding: 10px
+      }
+
+      .number-card span {
+        font-size: 28px
+      }
+
+      .number-card small {
+        font-size: 8px
+      }
+
+      .backtop {
+        width: 36px;
+        height: 36px;
+        bottom: 15px;
+        left: 15px
+      }
+    }
+
+    @media(max-width:350px) {
+      .hero h1 {
+        font-size: 17px
+      }
+
+      .hero-highlight {
+        font-size: 9px
+      }
+
+      .hero-nav a {
+        font-size: 7px
+      }
+
+      .eligibility-grid {
+        gap: 5px
+      }
+
+      .card-note {
+        font-size: 6px
+      }
+
+      .step-two-columns {
+        grid-template-columns: 1fr
+      }
+
+      .sample-table {
+        max-width: 100%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *:before,
+      *:after {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  
+
+/* ===== Responsive layout fixes (CSS only) ===== */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+.container {
+  width: min(1130px, calc(100% - 40px));
+}
+
+.eligibility-grid,
+.benefit-grid,
+.feature-grid,
+.contact-panel,
+.step-two-columns,
+.phone-row {
+  min-width: 0;
+}
+
+.eligibility-card,
+.benefit-box,
+.feature,
+.step-card,
+.contact-panel > *,
+.step-two-columns > *,
+.phone-row > * {
+  min-width: 0;
+}
+
+.card-note,
+.step-card p,
+.mini-checks li,
+.feature p,
+.faq-answer,
+.contact-panel p {
+  overflow-wrap: anywhere;
+}
+
+.vehicle-art {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hero-photo {
+  max-width: none;
+}
+
+@media (max-width: 900px) {
+  .eligibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step-two-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  }
+
+  .contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    padding: 42px 0;
+  }
+
+  .hero,
+  .hero-container {
+    min-height: 0;
+  }
+
+  .hero-container {
+    align-items: center;
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .hero-body {
+    width: min(100%, 520px);
+    margin: 0;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(3px);
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-position: center;
+    opacity: 0.28;
+    mask-image: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 6vw, 30px);
+    line-height: 1.9;
+  }
+
+  .hero-highlight {
+    max-width: 100%;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .hero-nav {
+    gap: 8px;
+  }
+
+  .hero-nav a {
+    font-size: 11px;
+    padding: 4px 11px;
+  }
+
+  .announcement {
+    padding: 12px 0;
+    font-size: 11px;
+    line-height: 2;
+  }
+
+  .eligibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .eligibility-card {
+    min-height: 0;
+    padding: 24px 12px 14px;
+  }
+
+  .eligibility-card h3 {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .card-note {
+    min-height: 0;
+    font-size: 10px;
+    line-height: 2;
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .card-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .vehicle-art {
+    height: auto;
+    max-height: 125px;
+    margin-inline: auto;
+  }
+
+  .benefit-banner {
+    flex-wrap: wrap;
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .benefit-banner > div:first-child {
+    flex: 1 1 100%;
+  }
+
+  .benefit-banner strong {
+    font-size: 14px;
+  }
+
+  .benefit-banner p {
+    font-size: 11px;
+  }
+
+  .benefit-number {
+    width: 100%;
+  }
+
+  .benefit-number span {
+    font-size: 30px;
+  }
+
+  .benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .benefit-box {
+    min-height: 0;
+    padding: 14px 10px;
+  }
+
+  .benefit-box h3 {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .benefit-box .pill {
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .benefit-box .vehicle-art {
+    height: auto;
+    max-height: 120px;
+  }
+
+  .steps-stack {
+    gap: 25px;
+  }
+
+  .step-card {
+    padding: 28px 16px 18px;
+    margin-inline: 8px;
+  }
+
+  .step-two-columns,
+  .phone-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sample-table {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .sample-table th,
+  .sample-table td {
+    padding: 7px;
+  }
+
+  .mock-phone {
+    width: min(180px, 100%);
+    min-height: 220px;
+    font-size: 11px;
+  }
+
+  .green-message,
+  .step-card p,
+  .mini-checks li {
+    font-size: 11px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .feature {
+    min-height: 0;
+    padding: 14px 12px;
+  }
+
+  .feature h3 {
+    font-size: 12px;
+  }
+
+  .feature p {
+    font-size: 10px;
+  }
+
+  .faq-search {
+    gap: 8px;
+  }
+
+  .faq-tools {
+    flex-wrap: wrap;
+  }
+
+  .faq-item summary {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .faq-answer {
+    font-size: 11px;
+  }
+
+  .contact-panel {
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .number-card {
+    min-width: 0;
+    padding: 12px 8px;
+  }
+
+  .number-card span {
+    font-size: 30px;
+  }
+
+  .backtop {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .eligibility-grid,
+  .benefit-grid,
+  .feature-grid,
+  .numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-body {
+    padding: 14px;
+  }
+
+  .hero h1 {
+    font-size: 21px;
+  }
+
+  .step-card {
+    padding-inline: 13px;
+  }
+
+  .step-label {
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100% - 35px);
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+/* ===== End responsive layout fixes ===== */
+
+</style>
+</head>
+
+<body>
+
+
+  
+  <header class="hero" id="home">
+    <div class="station" aria-hidden="true">
+      <div class="station-roof"></div>
+      <div class="station-pillars"><i></i><i></i><i></i></div>
+      <div class="station-ground"></div>
+    </div>
+    <img class="hero-photo"
+src="https://pmfuelrelief.pk/assets/images/pm-img.png"      alt="اسکرین شاٹ کے ہیرو سیکشن کی تصویر">
+    <div class="container hero-container">
+      <div class="hero-body">
+        <div class="brand-sign">
+          <div>
+            <src="https://pmfuelrelief.pk/assets/images/green-logo.png">
+          </div>
+  
+        </div>
+        <h1>وزیراعظم کی خصوصی<br>پیٹرول ریلیف اسکیم</h1>
+        <div class="hero-highlight">سہولت کی معلومات، اہلیت اور رہنمائی ایک ہی جگہ</div>
+        <nav class="hero-nav" aria-label="مرکزی روابط"><a href="#eligibility">اہلیت</a><a href="#benefits">فوائد</a><a
+            href="#how-to">طریقہ کار</a><a href="#faqs">سوالات</a></nav>
+      </div>
+    </div>
+  </header>
+  <div class="announcement">
+    <div class="container">اس صفحے میں فراہم کردہ تصویر کی بنیاد پر معلوماتی ویب سائٹ کا ڈیزائن تیار کیا گیا ہے۔ اسکیم
+      سے متعلق رقم، اہلیت اور درخواست کا طریقہ سرکاری ذرائع سے ضرور چیک کریں۔</div>
+  </div>
+  <main>
+    <section class="section eligibility" id="eligibility">
+      <div class="container">
+        <div class="center">
+          <h2 class="section-title">کون اس سہولت کے لیے اہل ہے؟</h2>
+          <p class="section-subtitle">تصویر میں دکھائی گئی کیٹیگریز کی بنیاد پر بنائے گئے معلوماتی کارڈز</p>
+        </div>
+        <div class="eligibility-grid">
+          <article class="eligibility-card"><span class="card-index">۱</span><span class="card-icon"
+              aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="24" r="4" />
+                <circle cx="25" cy="24" r="4" />
+                <path d="M8 24l7-11h9l2 11M15 13l2 11M4 13h7M7 10h7" />
+              </svg></span>
+            <h3>موٹر سائیکل اور رکشہ</h3>
+            <div class="card-note">موٹر سائیکل اور رکشہ مالکان کی ممکنہ کیٹیگری، اصل شرائط الگ سے تصدیق کریں۔</div>
+<image src="https://pmfuelrelief.pk/assets/images/bike-rick-img.png">
+
+
+        
+              <ellipse cx="126" cy="105" rx="108" ry="7" fill="#bedaca" opacity=".45" />
+              <g transform="translate(10 8)">
+                <circle cx="44" cy="87" r="17" fill="#263b48" />
+                <circle cx="44" cy="87" r="9" fill="#b8c9cf" />
+                <circle cx="122" cy="87" r="17" fill="#263b48" />
+                <circle cx="122" cy="87" r="9" fill="#b8c9cf" />
+                <path d="M28 37L47 12h50l20 29 13 33H25z" fill="#f6bb23" stroke="#9f7310" stroke-width="2" />
+                <path  16fild="M47l="#ecfff8" stroke="#337b68" stroke-width="2" />
+                <path d="M29 46h100v31H25z" fill="#e0a718" />
+                <path d="M57 48v29M93 16v61" stroke="#3e594d" stroke-width="3" />
+              </g>
+              <g transform="translate(151 39)">
+                <circle cx="20" cy="56" r="15" fill="#203441" />
+                <circle cx="20" cy="56" r="8" fill="#d2dee1" />
+                <circle cx="78" cy="56" r="15" fill="#203441" />
+                <circle cx="78" cy="56" r="8" fill="#d2dee1" />
+                <path d="M20 56l23-33 18 33H20l24-24 34 24M43 23l-5-10h-17M65 14h18l-5 8" fill="none" stroke="#ed6a26"
+                  stroke-width="6" stroke-linecap="round" />
+                <path d="M35 14h32" stroke="#202d3e" stroke-width="6" />
+                <path d="M79 56l7-39" stroke="#28384a" stroke-width="4" />
+              </g>
+            </svg>
+          </article>
+          <article class="eligibility-card orange"><span class="card-index">۲</span><span class="card-icon"
+              aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19l4-8h16l4 8v7H4zM8 11l4-5h10l3 5" />
+                <circle cx="10" cy="25" r="2" />
+                <circle cx="24" cy="25" r="2" />
+                <path d="M4 19h24" />
+              </svg></span>
+            <h3>چھوٹی گاڑیوں کے مالکان</h3>
+            <div class="card-note">کم انجن گنجائش والی گاڑیوں کے لیے مخصوص شرائط، سرکاری اعلان سے معلوم کریں۔</div>
+          
+<image src="https://pmfuelrelief.pk/assets/images/Layer.png">
+
+
+
+
+           
+              <ellipse cx="128" cy="103" rx="91" ry="8" fill="#c9d9d2" opacity=".5" />
+              <path d="M40 68l24-13 20-29h78l34 30 20 9 8 26H34z" fill="#f2f5f5" stroke="#8c9da5" stroke-width="3" />
+              <path d="M88 31h69l30 26H71z" fill="#3d616b" />
+              <path d="M94 34h59l23 19H79z" fill="#b2dee3" />
+              <path d="M115 30l-5 29" stroke="#effafa" stroke-width="4" />
+              <path d="M39 73h176" stroke="#d4dedf" stroke-width="5" />
+              <circle cx="81" cy="89" r="18" fill="#283b47" />
+              <circle cx="81" cy="89" r="9" fill="#d4dce0" />
+              <circle cx="180" cy="89" r="18" fill="#283b47" />
+              <circle cx="180" cy="89" r="9" fill="#d4dce0" />
+              <rect x="197" y="70" width="19" height="9" rx="2" fill="#f8d1a6"/>
+              <path d="M36 76h21" stroke="#f5d0a0" stroke-width="7" />
+            </svg>
+          </article>
+          <article class="eligibility-card"><span class="card-index">۳</span><span class="card-icon"
+              aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="17" height="22" rx="3" />
+                <path d="M8 11h8M8 16h7" />
+                <rect x="22" y="11" width="8" height="14" rx="2" />
+                <path d="M25 22h2" />
+              </svg></span>
+            <h3>شناخت اور موبائل</h3>
+            <div class="card-note">اپنے شناختی اور موبائل ریکارڈ کی درستگی یقینی بنائیں؛ یہاں ڈیٹا جمع نہیں ہوتا۔</div>
+            <svg class="vehicle-art" viewBox="0 0 260 115" role="img" aria-label="شناختی کارڈ اور موبائل">
+              <ellipse cx="130" cy="106" rx="86" ry="6" fill="#d6e5dc" />
+
+<div>
+          <img class="hero-photo"
+   
+
+          
+    <div class="container hero-container">
+
+
+              <image src="https://pmfuelrelief.pk/assets/images/adWD-1.png">
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="benefits" id="benefits">
+      <div class="container">
+        <div class="center">
+          <h2 class="section-title">آپ کو کیا فائدہ مل سکتا ہے؟</h2>
+          <p class="section-subtitle">ڈیزائن میں موجود بصری معلومات، اصل ریلیف کی رقم کی تصدیق لازمی ہے</p>
+        </div>
+        <div class="benefit-banner">
+          <div><strong>پیٹرول ریلیف — معلوماتی مثال</strong>
+            <p>درج اعداد و شمار صرف اصل تصویر کے ڈیزائن سے مماثلت کے لیے ہیں۔ انہیں موجودہ یا منظور شدہ سرکاری ریلیف نہ
+              سمجھیں۔</p>
+          </div>
+          <div class="benefit-number"><span>100</span><small>روپے فی لیٹر • نمونہ</small></div>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-box">
+            <h3>موٹر سائیکل اور رکشہ</h3><span class="pill">ممکنہ اہل کیٹیگری</span><svg class="vehicle-art"
+         
+           
+          
+            </svg>
+               <img src="https://pmfuelrelief.pk/assets/images/bike-rick-img.png">
+          </article>
+          <article class="benefit-box yellow">
+            <h3>چھوٹی گاڑیوں کے مالکان</h3><span class="pill">ممکنہ اہل کیٹیگری</span><svg class="vehicle-art"
+<img src="https://pmfuelrelief.pk/assets/images/Layer.png">
+              <!-- <ellipse cx="128" cy="105" rx="90" ry="7" fill="#e6d79d" />
+              <path d="M35 70l25-13 22-30h79l37 30 21 11 5 24H30z" fill="#fff" stroke="#9caeb6" stroke-width="3" />
+              <path d="M82 34h79l28 25H65z" fill="#b1d6df" stroke="#416774" stroke-width="4" />
+              <path d="M114 30l-5 31" stroke="#fff" stroke-width="5" />
+              <circle cx="79" cy="90" r="18" fill="#273643" />
+              <circle cx="79" cy="90" r="9" fill="#e2e7e9" />
+              <circle cx="182" cy="90" r="18" fill="#273643" />
+              <circle cx="182" cy="90" r="9" fill="#e2e7e9" />
+              <path d="M37 74h20M198 74h21" stroke="#e7c398" stroke-width="7" />
+            </svg> -->
+
+<img src="https://pmfuelrelief.pk/assets/images/Layer.png">
+
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section steps" id="how-to">
+      <div class="container">
+        <div class="center">
+          <h2 class="section-title">طریقہ کار — تین آسان مراحل</h2>
+          <p class="section-subtitle">اصل اسکرین شاٹ کی ترتیب سے بنایا گیا بصری نمونہ؛ یہاں کوئی حقیقی رجسٹریشن نہیں
+            ہوتی</p>
+        </div>
+        <div class="steps-stack">
+          <article class="step-card"><span class="step-num">1</span><span class="step-label">پہلا مرحلہ: معلومات</span>
+            <h3>اپنی بنیادی معلومات تیار رکھیں</h3>
+            <div class="step-two-columns">
+              <div>
+                <ul class="mini-checks">
+                  <li>اپنا شناختی کارڈ اور گاڑی کا ریکارڈ درست رکھیں۔</li>
+                  <li>اپنے نام پر درج موبائل نمبر کی تصدیق کر لیں۔</li>
+                  <li>اسکیم کی اہلیت کے لیے سرکاری اعلامیہ دیکھیں۔</li>
+                  <li>کسی غیر معروف نمبر پر معلومات نہ بھیجیں۔</li>
+                </ul>
+                <p>اس حصے میں دکھایا گیا نمبر صرف اسکرین شاٹ کی مثال ہے۔</p>
+              </div>
+              <table class="sample-table" aria-label="مثالی معلومات کی فہرست">
+                <thead>
+                  <tr>
+                    <th colspan="2">معلومات کی چیک لسٹ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>✓</td>
+                    <td>شناختی کارڈ</td>
+                  </tr>
+                  <tr>
+                    <td>✓</td>
+                    <td>موبائل نمبر</td>
+                  </tr>
+                  <tr>
+                    <td>✓</td>
+                    <td>گاڑی کی رجسٹریشن</td>
+                  </tr>
+                  <tr>
+                    <td>✓</td>
+                    <td>اہلیت کی تصدیق</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-strip">DEMO SMS FORMAT: CNIC • 9771</div><button class="demo-button" type="button"
+              id="demoGuide">9771 — ڈیزائن کی مثال دیکھیں</button>
+            <p class="step-small">اس بٹن سے صرف وضاحتی پیغام کھلے گا؛ کوئی SMS نہیں بھیجا جائے گا۔</p>
+          </article>
+          <article class="step-card"><span class="step-num">2</span><span class="step-label">دوسرا مرحلہ: جواب</span>
+            <h3>جوابی پیغام کی مثال</h3>
+            <p>اصل پورٹل پر رجسٹریشن یا تصدیق کا طریقہ مختلف ہو سکتا ہے۔</p>
+            <div class="message-preview">مثالی جواب: <b dir="ltr">OK • 9771</b></div>
+            <p class="center">صرف تصدیق شدہ حکومتی ذرائع پر اعتماد کریں۔</p>
+          </article>
+          <article class="step-card"><span class="step-num">3</span><span class="step-label">تیسرا مرحلہ: معلوماتی
+              کارڈ</span>
+            <div class="phone-row">
+              <div>
+                <h3>اپنی درخواست کی حیثیت معلوم کرنا</h3>
+                <p>نیچے ایک فرضی موبائل اسکرین دکھائی گئی ہے تاکہ ڈیزائن کے تیسرے مرحلے کی شکل واضح ہو سکے۔</p>
+                <div class="green-message">✓ اپنی معلومات ہمیشہ محفوظ رکھیں۔</div>
+                <div class="green-message">✓ ہر SMS یا لنک کی پہلے تصدیق کریں۔</div>
+              </div>
+              <div class="mock-phone" aria-label="موبائل ایپ کا نمائشی خاکہ">
+                <div class="phone-top">ریلیف معلومات</div><span class="status">نمونہ</span>
+                <dl>
+                  <div>
+                    <dt>اسٹیٹس</dt>
+                    <dd>ڈیمو</dd>
+                  </div>
+                  <div>
+                    <dt>کیٹیگری</dt>
+                    <dd>گاڑی</dd>
+                  </div>
+                  <div>
+                    <dt>تفصیل</dt>
+                    <dd>—</dd>
+                  </div>
+                  <div>
+                    <dt>رقم</dt>
+                    <dd>—</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section">
+      <div class="container">
+        <div class="center">
+          <h2 class="section-title">پروگرام کی اہم خصوصیات</h2>
+          <p class="section-subtitle">معلومات تک رسائی اور صارف دوست ڈیزائن</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-icon">✓</span>
+            <h3>سادہ رہنمائی</h3>
+            <p>اہلیت، ممکنہ فوائد اور طریقہ کار کے حصے ایک صفحے پر۔</p>
+          </article>
+          <article class="feature"><span class="feature-icon">▣</span>
+            <h3>موبائل فرینڈلی</h3>
+            <p>چھوٹی اور بڑی ہر اسکرین کے لیے ریسپانسیو ترتیب۔</p>
+          </article>
+          <article class="feature"><span class="feature-icon">⌕</span>
+            <h3>سوالات کی تلاش</h3>
+            <p>FAQ میں فوری تلاش اور سوال کھولنے کی سہولت۔</p>
+          </article>
+          <article class="feature"><span class="feature-icon">♧</span>
+            <h3>پرائیویسی</h3>
+            <p>اس ڈیمو میں شناختی یا ذاتی معلومات جمع نہیں ہوتیں۔</p>
+          </article>
+        </div>
+        <div class="feature-banner"><strong>ضروری ہدایت</strong>
+          <div>اس ویب پیج کا مقصد صرف HTML، CSS اور JavaScript کا ڈیزائن دکھانا ہے۔ سرکاری منظوری، رقم یا ہیلپ لائن سے
+            متعلق دعویٰ نہیں کیا جا رہا۔</div>
+        </div>
+      </div>
+    </section>
+    <section class="faq-section" id="faqs">
+      <div class="container faq-wrap">
+        <div class="center">
+          <h2 class="section-title">اکثر پوچھے جانے والے سوالات</h2>
+          <p class="section-subtitle">سوال پر کلک کریں یا تلاش کے ذریعے اپنی مطلوبہ معلومات دیکھیں</p>
+        </div>
+        <label class="faq-search"><span aria-hidden="true">⌕</span><input id="faqSearch" type="search"
+            placeholder="اپنا سوال یہاں تلاش کریں..." aria-label="FAQ تلاش کریں"></label>
+        <div class="faq-tools"><span id="faqCount"></span><button class="text-btn" id="toggleFaqs" type="button">تمام
+            سوالات کھولیں</button></div>
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary><span class="faq-question">یہ ویب پیج کس مقصد کے لیے بنایا گیا ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">یہ فراہم کردہ اسکرین شاٹ کی بنیاد پر بنایا گیا ایک فرنٹ اینڈ ڈیزائن ڈیمو ہے۔ یہ
+              حکومت کی سرکاری ویب سائٹ نہیں ہے اور اس میں حقیقی درخواست یا تصدیق کی سہولت شامل نہیں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا اس ڈیمو پر رجسٹریشن ہو سکتی ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">نہیں۔ اس صفحے پر دکھائی دینے والے تمام مراحل صرف ڈیزائن اور تعلیمی وضاحت کے لیے ہیں۔
+              حقیقی رجسٹریشن کے لیے متعلقہ حکومتی ادارے کی تصدیق شدہ ویب سائٹ استعمال کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا موٹر سائیکل والے بھی اس اسکیم میں شامل ہیں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">اصل اہلیت موجودہ سرکاری قواعد پر منحصر ہوگی۔ اس ڈیمو میں موٹر سائیکل اور رکشہ کی
+              کیٹیگری اسکرین شاٹ کی طرز پر دکھائی گئی ہے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا رکشہ مالکان درخواست دے سکتے ہیں؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">رکشہ مالکان کے لیے شرائط اور طریقہ کار کا تعین صرف متعلقہ ادارے کے جاری کردہ سرکاری
+              اعلامیے سے کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">چھوٹی کاروں کی اہلیت کیسے معلوم ہوگی؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">گاڑی کے انجن کی گنجائش، رجسٹریشن اور دیگر شرائط اگر لاگو ہوں تو سرکاری اعلان میں درج
+              ہوں گی۔ یہ صفحہ کسی گاڑی کی اہلیت کی خودکار تصدیق نہیں کرتا۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا شناختی کارڈ لازمی ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">حقیقی درخواست میں شناختی معلومات درکار ہو سکتی ہیں، لیکن اس ڈیمو میں شناختی کارڈ
+              نمبر جمع کرنے یا محفوظ کرنے کا کوئی نظام نہیں ہے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا موبائل نمبر میرے نام پر ہونا ضروری ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">اس بات کا انحصار متعلقہ اسکیم کی سرکاری ہدایات پر ہے۔ تصدیق شدہ ذرائع سے شرط معلوم
+              کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">میں کیسے جانوں کہ میری درخواست منظور ہو گئی ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">اگر اصل اسکیم میں درخواست کا نظام موجود ہو تو نتیجہ اسی کے تصدیق شدہ چینل سے چیک
+              کریں؛ ڈیمو صفحے پر منظوری چیک نہیں ہو سکتی۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">مجھے کوئی تصدیقی پیغام موصول نہیں ہوا، کیا کروں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">صرف تصدیق شدہ ہیلپ لائن یا سرکاری چینل سے رابطہ کریں۔ غیر معروف لنکس یا ذاتی معلومات
+              مانگنے والے پیغامات سے احتیاط کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا یہ سہولت پورے پاکستان میں دستیاب ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">علاقائی دستیابی، مرحلے اور نفاذ کی تاریخ کے بارے میں تازہ ترین حکومتی نوٹیفکیشن
+              دیکھیں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا ایک خاندان کی کئی گاڑیاں شامل ہو سکتی ہیں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">فی فرد یا فی خاندان گاڑیوں کی حد اس اسکیم کے اصل قواعد پر منحصر ہوگی۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا گاڑی میرے نام پر رجسٹرڈ ہونا ضروری ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">رجسٹریشن اور مالکیت سے متعلق کسی بھی شرط کی تصدیق سرکاری ذرائع سے کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا کسی دوسرے شخص کا شناختی کارڈ استعمال کیا جا سکتا ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">کسی بھی حقیقی سرکاری درخواست میں صرف درست، مجاز اور اپنی متعلقہ معلومات استعمال
+              کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا درخواست کے لیے کوئی فیس ہوتی ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">اس ڈیمو میں کوئی فیس نہیں ہے۔ حقیقی اسکیم کے لیے غیر تصدیق شدہ افراد کو ادائیگی نہ
+              کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا میں آن لائن درخواست بھیج سکتا ہوں؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">یہ ڈیمو آن لائن درخواست جمع نہیں کرتا۔ اصل درخواست کا طریقہ سرکاری اعلان سے معلوم
+              کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">SMS نمبر کہاں سے معلوم ہوگا؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">تصویر میں دکھائے گئے نمبرز یہاں صرف ڈیزائن ریفرنس کے طور پر ہیں۔ SMS بھیجنے سے پہلے
+              سرکاری ذرائع سے تازہ تصدیق کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">اگر گاڑی کا ریکارڈ غلط ہو تو کیا کرنا چاہیے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">متعلقہ ایکسائز یا رجسٹریشن ادارے سے اپنے گاڑی کے ریکارڈ کی درستگی معلوم کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا اس ڈیمو میں کوئی ذاتی ڈیٹا محفوظ ہوتا ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">نہیں۔ FAQs کی تلاش صرف آپ کے براؤزر میں چلتی ہے۔ کوئی شناختی کارڈ، فون نمبر یا
+              درخواست سرور پر نہیں جاتی۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا ویب سائٹ موبائل فون پر صحیح چلے گی؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">جی ہاں۔ یہ ڈیزائن موبائل، ٹیبلٹ اور کمپیوٹر کی اسکرینوں کے لیے ریسپانسیو ہے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا میں یہ HTML اپنی کلاس میں استعمال کر سکتا ہوں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">جی ہاں۔ یہ HTML، CSS اور JavaScript کی تعلیم، UI پریکٹس اور ریسپانسیو ڈیزائن کے
+              نمونے کے طور پر بنایا گیا ہے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">یہ صفحہ انٹرنیٹ کے بغیر چلے گا؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">جی ہاں، بنیادی ڈیزائن اور تمام انٹریکشنز آف لائن کام کرتے ہیں۔ انٹرنیٹ دستیاب نہ
+              ہونے پر فونٹ سسٹم کے متبادل فونٹ میں نظر آ سکتا ہے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا اس میں بیک اینڈ یا ڈیٹا بیس منسلک ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">نہیں۔ یہ مکمل فرنٹ اینڈ سنگل HTML فائل ہے۔ بیک اینڈ، SMS گیٹ وے اور ڈیٹا بیس شامل
+              نہیں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا امدادی رقم یا حد یہاں حتمی دکھائی گئی ہے؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">نہیں۔ اس صفحے پر اعداد و شمار صرف فراہم کردہ اسکرین شاٹ کی بصری طرز دکھانے کے لیے
+              ہیں، نہ کہ موجودہ پالیسی کے بارے میں مصدقہ معلومات۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">مجھے سرکاری اور جعلی ویب سائٹ میں فرق کیسے معلوم ہوگا؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">ویب ایڈریس، متعلقہ ادارے کی تصدیق، سرکاری اعلان اور محفوظ کنکشن دیکھیں۔ غیر معروف
+              درخواستوں میں ذاتی معلومات داخل نہ کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا میں اس ڈیزائن کے رنگ اور متن بدل سکتا ہوں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">جی ہاں۔ HTML میں متن اور CSS کے شروع میں متعین کردہ رنگوں کو اپنی ضرورت کے مطابق
+              تبدیل کریں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">FAQ میں سوال تلاش کرنے کا طریقہ کیا ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">سوالات کے اوپر موجود سرچ باکس میں اردو یا انگریزی لفظ لکھیں۔ اس صفحے میں سوال فوراً
+              فلٹر ہو جائیں گے۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">اس ڈیمو کے لیے کیا تکنیکی مہارت درکار ہے؟</span><span class="faq-toggle"
+                aria-hidden="true">+</span></summary>
+            <div class="faq-answer">ایک HTML فائل کو براؤزر میں کھولنا کافی ہے۔ اسے تبدیل کرنے کے لیے HTML5، CSS3 اور
+              JavaScript کی بنیادی معلومات مفید ہیں۔</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-question">کیا میں اسے اپنی پورٹ فولیو ویب سائٹ میں شامل کر سکتا ہوں؟</span><span
+                class="faq-toggle" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">جی، بطور UI ڈیمو شامل کر سکتے ہیں، لیکن اسے سرکاری پورٹل کے طور پر پیش نہ کریں۔
+            </div>
+          </details>
+        </div>
+        <div class="no-results" id="noFaqs">آپ کی تلاش سے متعلق کوئی سوال نہیں ملا۔</div>
+      </div>
+    </section>
+    <section class="help" id="support">
+      <div class="container">
+        <div class="center">
+          <h2 class="section-title">مزید مدد کے لیے</h2>
+          <p class="section-subtitle">حکومتِ پاکستان کی خصوصی کال سینٹر ٹیم شہریوں کی ہر ممکن رہنمائی کے لیے ہر وقت حاضر ہے</p>
+        </div>
+        <div class="contact-panel">
+          <div>
+            <h3>محکومتی تحفظ، پالیسی آسانی</h3>
+
+            <p>کسی بھی سوال یا رہنمائی کے لیے ابھی کال کریں</p>
+            <div class="numbers">
+              <div class="number-card"><span>9771</span><small>اسکرین شاٹ میں درج نمبر</small></div>
+              <div class="number-card"><span>9772</span><small>اسکرین شاٹ میں درج نمبر</small></div>
+            </div>
+          </div>
+          <div class="help-links">
+            <div class="note"><strong>اہم احتیاط</strong>
+              <div>کسی بھی نمبر پر شناختی کارڈ یا گاڑی کا ریکارڈ بھیجنے سے پہلے سرکاری اعلان کی تصدیق کریں۔</div>
+            </div>
+            <div class="note"><strong>ویب ڈیمو</strong>
+              <div>یہ پروجیکٹ ایک HTML فائل پر مشتمل ہے؛ کوئی SMS، شناختی تصدیق، ادائیگی یا درخواست وصول نہیں کی جاتی۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Built for learning • <strong>jawad ali Software Engineer</strong>
+    <div>Unofficial UI Recreation • HTML5 + CSS3 + JavaScript • 2026</div>
+  </footer>
+  <button class="backtop" id="backtop" type="button" aria-label="واپس اوپر جائیں">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      'use strict';
+      const faqList = document.getElementById('faqList');
+      const allFaqs = [...faqList.querySelectorAll('details')];
+      const search = document.getElementById('faqSearch');
+      const count = document.getElementById('faqCount');
+      const noFaqs = document.getElementById('noFaqs');
+      const toggle = document.getElementById('toggleFaqs');
+      const backtop = document.getElementById('backtop');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function filterFaqs() {
+        const term = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        allFaqs.forEach(el => {const match = el.textContent.toLocaleLowerCase().includes(term); el.hidden = !match; if (match) visible++;});
+        count.textContent = 'کل ' + visible + ' سوالات';
+        noFaqs.style.display = visible ? 'none' : 'block';
+      }
+      function refreshButton() {const visible = allFaqs.filter(el => !el.hidden); const opened = visible.length && visible.every(el => el.open); toggle.textContent = opened ? 'تمام سوالات بند کریں' : 'تمام سوالات کھولیں';}
+      search.addEventListener('input', () => {filterFaqs(); refreshButton();});
+      toggle.addEventListener('click', () => {const visible = allFaqs.filter(el => !el.hidden); const openAll = !visible.every(el => el.open); visible.forEach(el => el.open = openAll); refreshButton();});
+      allFaqs.forEach(el => el.addEventListener('toggle', refreshButton));
+      function popup(message) {toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 4800);}
+      document.getElementById('demoGuide').addEventListener('click', () => popup('یہ صرف ویب ڈیزائن کی مثال ہے۔ کوئی SMS نہیں بھیجا گیا۔ اصل نمبر کی تصدیق سرکاری ذرائع سے کریں۔'));
+      function onScroll() {backtop.classList.toggle('visible', window.scrollY > 650);}
+      window.addEventListener('scroll', onScroll, {passive: true}); backtop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+      filterFaqs(); refreshButton(); onScroll();
+    })();
+  </script>
+</body>
+
+</html>
